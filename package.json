@@ -1,0 +1,13 @@
+﻿{
+  "name": "lab11-ai-assisted-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 11 starter project for AI-assisted API test design, Newman automation, and GitHub Actions CI.",
+  "scripts": {
+    "test": "newman run collection.json --reporters cli",
+    "test:json": "newman run collection.json --reporters cli,json --reporter-json-export newman-report.json"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}

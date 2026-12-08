@@ -1,0 +1,287 @@
+
+{
+  "info": {
+    "_postman_id": "d81f3c6b-8e9c-4f14-9d8a-11a000000011",
+    "name": "Lab 11 - AI Assisted API Tests",
+    "description": "Postman Echo API testing with original tests and eight AI-generated additional scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Echo query parameters (positive)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://postman-echo.com/get?foo1=bar1&foo2=bar2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+              "pm.test('foo1 is returned', function () { pm.expect(pm.response.json().args.foo1).to.eql('bar1'); });",
+              "pm.test('foo2 is returned', function () { pm.expect(pm.response.json().args.foo2).to.eql('bar2'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST - Echo JSON body (positive)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"student\":\"Test User\",\"course\":\"Software Testing\",\"lab\":11}"
+        },
+        "url": "https://postman-echo.com/post"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+              "pm.test('Submitted JSON is echoed', function () {",
+              "const body = pm.response.json();",
+              "pm.expect(body.json.student).to.eql('Test User');",
+              "pm.expect(body.json.course).to.eql('Software Testing');",
+              "pm.expect(body.json.lab).to.eql(11);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-03 - GET without query parameters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://postman-echo.com/get"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('No query parameters are returned', function () { pm.expect(Object.keys(pm.response.json().args)).to.have.lengthOf(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-04 - GET with empty query parameter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://postman-echo.com/get?name="
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Empty parameter is echoed', function () { pm.expect(pm.response.json().args.name).to.eql(''); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-05 - GET with special characters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://postman-echo.com/get?message=hello%20world"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Encoded value is decoded', function () { pm.expect(pm.response.json().args.message).to.eql('hello world'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-06 - GET with repeated query parameters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://postman-echo.com/get?tag=one&tag=two"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Repeated parameter exists', function () { pm.expect(pm.response.json().args).to.have.property('tag'); });",
+              "console.log('Observed repeated tag:', pm.response.json().args.tag);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-07 - POST with empty JSON object",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "https://postman-echo.com/post"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+           
+"exec": [
+  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+  "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+  "pm.test('Empty JSON request is echoed correctly', function () {",
+  "const body = pm.response.json();",
+  "pm.expect(body.data).to.eql({});",
+  "});"
+]
+
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-08 - POST with malformed JSON (exploratory)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":"
+        },
+        "url": "https://postman-echo.com/post"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Server returned an HTTP response', function () { pm.expect(pm.response.code).to.be.within(100, 599); });",
+              "pm.test('Response body is available', function () { pm.expect(pm.response.text()).to.be.a('string'); });",
+              "console.log('Malformed JSON response status:', pm.response.code);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-09 - POST with incorrect content type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ali\"}"
+        },
+        "url": "https://postman-echo.com/post"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+              "pm.test('Content type is echoed', function () { pm.expect(pm.response.json().headers['content-type']).to.include('text/plain'); });",
+              "console.log('Response data:', pm.response.json().data);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-10 - POST with 1000-character boundary payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"payload\":\"{{boundaryPayload}}\"}"
+        },
+        "url": "https://postman-echo.com/post"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('boundaryPayload', 'A'.repeat(1000));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('1000-character payload is echoed', function () {",
+              "const payload = pm.response.json().json.payload;",
+              "pm.expect(payload).to.be.a('string');",
+              "pm.expect(payload).to.have.lengthOf(1000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
